@@ -1,0 +1,405 @@
+{
+  "format": "gsim-sv-ir",
+  "version": 1,
+  "design": "unary_reduce",
+  "clock": "clock",
+  "reset": "reset",
+  "reset_active_high": true,
+  "vars": [
+    {
+      "id": 0,
+      "name": "clock",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 1,
+      "name": "reset",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 2,
+      "name": "a",
+      "width": 8,
+      "signed": true,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 3,
+      "name": "b",
+      "width": 8,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 4,
+      "name": "neg_o",
+      "width": 8,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 5,
+      "name": "not_o",
+      "width": 8,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 6,
+      "name": "mul_o",
+      "width": 8,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 7,
+      "name": "redand_o",
+      "width": 1,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 8,
+      "name": "redor_o",
+      "width": 1,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 9,
+      "name": "redxor_o",
+      "width": 1,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 10,
+      "name": "land_o",
+      "width": 1,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 11,
+      "name": "lor_o",
+      "width": 1,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 12,
+      "name": "lnot_o",
+      "width": 1,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 13,
+      "name": "q",
+      "width": 8,
+      "signed": false,
+      "kind": "reg",
+      "top": true,
+      "direction": "output",
+      "init": "0"
+    }
+  ],
+  "ops": [
+    {
+      "id": 0,
+      "op": "var",
+      "width": 8,
+      "signed": true,
+      "args": [],
+      "var": 2
+    },
+    {
+      "id": 1,
+      "op": "var",
+      "width": 8,
+      "signed": false,
+      "args": [],
+      "var": 3
+    },
+    {
+      "id": 2,
+      "op": "var",
+      "width": 1,
+      "signed": false,
+      "args": [],
+      "var": 1
+    },
+    {
+      "id": 3,
+      "op": "neg",
+      "width": 8,
+      "signed": true,
+      "args": [
+        0
+      ],
+      "dst": 4
+    },
+    {
+      "id": 4,
+      "op": "not",
+      "width": 8,
+      "signed": false,
+      "args": [
+        1
+      ],
+      "dst": 5
+    },
+    {
+      "id": 5,
+      "op": "mul",
+      "width": 8,
+      "signed": false,
+      "args": [
+        1,
+        1
+      ],
+      "dst": 6
+    },
+    {
+      "id": 6,
+      "op": "redand",
+      "width": 1,
+      "signed": false,
+      "args": [
+        1
+      ],
+      "dst": 7
+    },
+    {
+      "id": 7,
+      "op": "redor",
+      "width": 1,
+      "signed": false,
+      "args": [
+        1
+      ],
+      "dst": 8
+    },
+    {
+      "id": 8,
+      "op": "redxor",
+      "width": 1,
+      "signed": false,
+      "args": [
+        1
+      ],
+      "dst": 9
+    },
+    {
+      "id": 9,
+      "op": "logand",
+      "width": 1,
+      "signed": false,
+      "args": [
+        0,
+        1
+      ],
+      "dst": 10
+    },
+    {
+      "id": 10,
+      "op": "logor",
+      "width": 1,
+      "signed": false,
+      "args": [
+        0,
+        1
+      ],
+      "dst": 11
+    },
+    {
+      "id": 11,
+      "op": "lognot",
+      "width": 1,
+      "signed": false,
+      "args": [
+        0
+      ],
+      "dst": 12
+    },
+    {
+      "id": 12,
+      "op": "xor",
+      "width": 8,
+      "signed": false,
+      "args": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": 13,
+      "op": "xor",
+      "width": 8,
+      "signed": false,
+      "args": [
+        12,
+        5
+      ]
+    },
+    {
+      "id": 14,
+      "op": "zext",
+      "width": 8,
+      "signed": false,
+      "args": [
+        8
+      ]
+    },
+    {
+      "id": 15,
+      "op": "xor",
+      "width": 8,
+      "signed": false,
+      "args": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": 16,
+      "op": "zext",
+      "width": 8,
+      "signed": false,
+      "args": [
+        9
+      ]
+    },
+    {
+      "id": 17,
+      "op": "xor",
+      "width": 8,
+      "signed": false,
+      "args": [
+        15,
+        16
+      ]
+    },
+    {
+      "id": 18,
+      "op": "const",
+      "width": 8,
+      "signed": false,
+      "args": [],
+      "value": "0"
+    },
+    {
+      "id": 19,
+      "op": "mux",
+      "width": 8,
+      "signed": false,
+      "args": [
+        2,
+        18,
+        17
+      ]
+    },
+    {
+      "id": 20,
+      "op": "reg_next",
+      "width": 8,
+      "signed": false,
+      "args": [
+        19
+      ],
+      "reg": 13
+    }
+  ],
+  "drivers": [
+    {
+      "var": 4,
+      "op": 3
+    },
+    {
+      "var": 5,
+      "op": 4
+    },
+    {
+      "var": 6,
+      "op": 5
+    },
+    {
+      "var": 7,
+      "op": 6
+    },
+    {
+      "var": 8,
+      "op": 7
+    },
+    {
+      "var": 9,
+      "op": 8
+    },
+    {
+      "var": 10,
+      "op": 9
+    },
+    {
+      "var": 11,
+      "op": 10
+    },
+    {
+      "var": 12,
+      "op": 11
+    }
+  ],
+  "outputs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "stats": {
+    "n_vars": 14,
+    "n_ops": 21,
+    "n_regs": 1,
+    "n_mems": 0,
+    "max_width": 8,
+    "unsupported": []
+  }
+}

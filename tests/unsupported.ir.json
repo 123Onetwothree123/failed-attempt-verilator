@@ -1,0 +1,18 @@
+{
+  "format": "gsim-sv-ir",
+  "version": 1,
+  "design": "unsupported",
+  "clock": "clock",
+  "reset": "reset",
+  "reset_active_high": true,
+  "vars": [
+    {"id": 0, "name": "clock", "width": 1, "signed": false, "kind": "input", "top": true, "direction": "input"},
+    {"id": 1, "name": "reset", "width": 1, "signed": false, "kind": "input", "top": true, "direction": "input"}
+  ],
+  "ops": [
+    {"id": 0, "op": "unsupported", "width": 1, "signed": false, "args": [], "reason": "test construct"}
+  ],
+  "drivers": [],
+  "outputs": [0, 1],
+  "stats": {"n_vars": 2, "n_ops": 1, "n_regs": 0, "n_mems": 0, "max_width": 1, "unsupported": ["test construct"]}
+}

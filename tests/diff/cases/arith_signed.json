@@ -1,0 +1,20 @@
+{
+  "name": "arith_signed",
+  "sv": "arith_signed.sv",
+  "top": "top",
+  "reset_cycles": 20,
+  "defaults": {"sb": 1, "ub": 1},
+  "compare": ["qs", "qu", "lt_s", "lt_u", "shl_o", "shr_o", "sar_o"],
+  "vectors": [
+    {"sa": 5, "sb": 2, "ua": 5, "ub": 2, "sh": 0},
+    {"sa": 251, "sb": 2, "ua": 251, "ub": 2, "sh": 1},
+    {"sa": 7, "sb": 250, "ua": 7, "ub": 250, "sh": 2},
+    {"sa": 120, "sb": 7, "ua": 120, "ub": 7, "sh": 3},
+    {"sa": 129, "sb": 3, "ua": 129, "ub": 3, "sh": 7},
+    {"sa": 1, "sb": 1, "ua": 1, "ub": 1, "sh": 4},
+    {"sa": 255, "sb": 255, "ua": 255, "ub": 255, "sh": 0},
+    {"sa": 0, "sb": 1, "ua": 0, "ub": 1, "sh": 5},
+    {"sa": 100, "sb": 13, "ua": 100, "ub": 13, "sh": 6},
+    {"sa": 250, "sb": 9, "ua": 250, "ub": 9, "sh": 2}
+  ]
+}

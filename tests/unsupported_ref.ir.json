@@ -1,0 +1,20 @@
+{
+  "format": "gsim-sv-ir",
+  "version": 1,
+  "design": "unsupported_ref",
+  "clock": "clock",
+  "reset": "reset",
+  "reset_active_high": true,
+  "vars": [
+    {"id": 0, "name": "clock", "width": 1, "signed": false, "kind": "input", "top": true, "direction": "input"},
+    {"id": 1, "name": "reset", "width": 1, "signed": false, "kind": "input", "top": true, "direction": "input"},
+    {"id": 2, "name": "y", "width": 8, "signed": false, "kind": "output", "top": true, "direction": "output"}
+  ],
+  "ops": [
+    {"id": 0, "op": "unsupported", "width": 8, "signed": false, "args": [], "reason": "boom ref"},
+    {"id": 1, "op": "zext", "width": 8, "signed": false, "args": [0], "dst": 2}
+  ],
+  "drivers": [{"var": 2, "op": 1}],
+  "outputs": [0, 1, 2],
+  "stats": {"n_vars": 3, "n_ops": 2, "n_regs": 0, "n_mems": 0, "max_width": 8, "unsupported": ["boom ref"]}
+}

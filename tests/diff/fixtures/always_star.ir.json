@@ -1,0 +1,153 @@
+{
+  "format": "gsim-sv-ir",
+  "version": 1,
+  "design": "always_star",
+  "clock": "clock",
+  "reset": "reset",
+  "reset_active_high": true,
+  "vars": [
+    {
+      "id": 0,
+      "name": "clock",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 1,
+      "name": "reset",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 2,
+      "name": "a",
+      "width": 8,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 3,
+      "name": "b",
+      "width": 8,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 4,
+      "name": "y",
+      "width": 8,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 5,
+      "name": "q",
+      "width": 8,
+      "signed": false,
+      "kind": "reg",
+      "top": true,
+      "direction": "output",
+      "init": "0"
+    }
+  ],
+  "ops": [
+    {
+      "id": 0,
+      "op": "var",
+      "width": 8,
+      "signed": false,
+      "args": [],
+      "var": 2
+    },
+    {
+      "id": 1,
+      "op": "var",
+      "width": 8,
+      "signed": false,
+      "args": [],
+      "var": 3
+    },
+    {
+      "id": 2,
+      "op": "var",
+      "width": 1,
+      "signed": false,
+      "args": [],
+      "var": 1
+    },
+    {
+      "id": 3,
+      "op": "and",
+      "width": 8,
+      "signed": false,
+      "args": [
+        0,
+        1
+      ],
+      "dst": 4
+    },
+    {
+      "id": 4,
+      "op": "const",
+      "width": 8,
+      "signed": false,
+      "args": [],
+      "value": "0"
+    },
+    {
+      "id": 5,
+      "op": "mux",
+      "width": 8,
+      "signed": false,
+      "args": [
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "id": 6,
+      "op": "reg_next",
+      "width": 8,
+      "signed": false,
+      "args": [
+        5
+      ],
+      "reg": 5
+    }
+  ],
+  "drivers": [
+    {
+      "var": 4,
+      "op": 3
+    }
+  ],
+  "outputs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "stats": {
+    "n_vars": 6,
+    "n_ops": 7,
+    "n_regs": 1,
+    "n_mems": 0,
+    "max_width": 8,
+    "unsupported": []
+  }
+}

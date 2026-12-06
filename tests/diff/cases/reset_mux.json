@@ -1,0 +1,20 @@
+{
+  "name": "reset_mux",
+  "sv": "reset_mux.sv",
+  "top": "top",
+  "reset_cycles": 20,
+  "compare": ["cnt", "hold", "y"],
+  "vectors": [
+    {"en": 1, "d": 18},
+    {"en": 1, "d": 52},
+    {"en": 0, "d": 86},
+    {"en": 1, "d": 120},
+    {"reset": 1, "en": 0, "d": 0},
+    {"reset": 1, "en": 1, "d": 255},
+    {"en": 0, "d": 0},
+    {"en": 1, "d": 154},
+    {"en": 1, "d": 188},
+    {"en": 0, "d": 0},
+    {"en": 1, "d": 222}
+  ]
+}

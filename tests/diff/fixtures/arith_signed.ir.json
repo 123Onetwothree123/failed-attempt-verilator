@@ -1,0 +1,415 @@
+{
+  "format": "gsim-sv-ir",
+  "version": 1,
+  "design": "arith_signed",
+  "clock": "clock",
+  "reset": "reset",
+  "reset_active_high": true,
+  "vars": [
+    {
+      "id": 0,
+      "name": "clock",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 1,
+      "name": "reset",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 2,
+      "name": "sa",
+      "width": 8,
+      "signed": true,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 3,
+      "name": "sb",
+      "width": 8,
+      "signed": true,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 4,
+      "name": "ua",
+      "width": 8,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 5,
+      "name": "ub",
+      "width": 8,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 6,
+      "name": "sh",
+      "width": 3,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 7,
+      "name": "qs",
+      "width": 8,
+      "signed": true,
+      "kind": "reg",
+      "top": true,
+      "direction": "output",
+      "init": "0"
+    },
+    {
+      "id": 8,
+      "name": "qu",
+      "width": 8,
+      "signed": false,
+      "kind": "reg",
+      "top": true,
+      "direction": "output",
+      "init": "0"
+    },
+    {
+      "id": 9,
+      "name": "lt_s",
+      "width": 1,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 10,
+      "name": "lt_u",
+      "width": 1,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 11,
+      "name": "shl_o",
+      "width": 8,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 12,
+      "name": "shr_o",
+      "width": 8,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 13,
+      "name": "sar_o",
+      "width": 8,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    }
+  ],
+  "ops": [
+    {
+      "id": 0,
+      "op": "var",
+      "width": 8,
+      "signed": true,
+      "args": [],
+      "var": 2
+    },
+    {
+      "id": 1,
+      "op": "var",
+      "width": 8,
+      "signed": true,
+      "args": [],
+      "var": 3
+    },
+    {
+      "id": 2,
+      "op": "var",
+      "width": 8,
+      "signed": false,
+      "args": [],
+      "var": 4
+    },
+    {
+      "id": 3,
+      "op": "var",
+      "width": 8,
+      "signed": false,
+      "args": [],
+      "var": 5
+    },
+    {
+      "id": 4,
+      "op": "var",
+      "width": 3,
+      "signed": false,
+      "args": [],
+      "var": 6
+    },
+    {
+      "id": 5,
+      "op": "var",
+      "width": 1,
+      "signed": false,
+      "args": [],
+      "var": 1
+    },
+    {
+      "id": 6,
+      "op": "var",
+      "width": 8,
+      "signed": true,
+      "args": [],
+      "var": 7
+    },
+    {
+      "id": 7,
+      "op": "var",
+      "width": 8,
+      "signed": false,
+      "args": [],
+      "var": 8
+    },
+    {
+      "id": 8,
+      "op": "div",
+      "width": 8,
+      "signed": true,
+      "args": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 9,
+      "op": "mod",
+      "width": 8,
+      "signed": true,
+      "args": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 10,
+      "op": "div",
+      "width": 8,
+      "signed": false,
+      "args": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": 11,
+      "op": "mod",
+      "width": 8,
+      "signed": false,
+      "args": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": 12,
+      "op": "add",
+      "width": 8,
+      "signed": true,
+      "args": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": 13,
+      "op": "add",
+      "width": 8,
+      "signed": false,
+      "args": [
+        10,
+        11
+      ]
+    },
+    {
+      "id": 14,
+      "op": "lt",
+      "width": 1,
+      "signed": true,
+      "args": [
+        0,
+        1
+      ],
+      "dst": 9
+    },
+    {
+      "id": 15,
+      "op": "lt",
+      "width": 1,
+      "signed": false,
+      "args": [
+        2,
+        3
+      ],
+      "dst": 10
+    },
+    {
+      "id": 16,
+      "op": "shl",
+      "width": 8,
+      "signed": false,
+      "args": [
+        2,
+        4
+      ],
+      "dst": 11
+    },
+    {
+      "id": 17,
+      "op": "shr",
+      "width": 8,
+      "signed": false,
+      "args": [
+        2,
+        4
+      ],
+      "dst": 12
+    },
+    {
+      "id": 18,
+      "op": "sar",
+      "width": 8,
+      "signed": true,
+      "args": [
+        0,
+        4
+      ],
+      "dst": 13
+    },
+    {
+      "id": 19,
+      "op": "const",
+      "width": 8,
+      "signed": false,
+      "args": [],
+      "value": "0"
+    },
+    {
+      "id": 20,
+      "op": "mux",
+      "width": 8,
+      "signed": true,
+      "args": [
+        5,
+        19,
+        12
+      ]
+    },
+    {
+      "id": 21,
+      "op": "mux",
+      "width": 8,
+      "signed": false,
+      "args": [
+        5,
+        19,
+        13
+      ]
+    },
+    {
+      "id": 22,
+      "op": "reg_next",
+      "width": 8,
+      "signed": false,
+      "args": [
+        20
+      ],
+      "reg": 7
+    },
+    {
+      "id": 23,
+      "op": "reg_next",
+      "width": 8,
+      "signed": false,
+      "args": [
+        21
+      ],
+      "reg": 8
+    }
+  ],
+  "drivers": [
+    {
+      "var": 9,
+      "op": 14
+    },
+    {
+      "var": 10,
+      "op": 15
+    },
+    {
+      "var": 11,
+      "op": 16
+    },
+    {
+      "var": 12,
+      "op": 17
+    },
+    {
+      "var": 13,
+      "op": 18
+    }
+  ],
+  "outputs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "stats": {
+    "n_vars": 14,
+    "n_ops": 24,
+    "n_regs": 2,
+    "n_mems": 0,
+    "max_width": 8,
+    "unsupported": []
+  }
+}

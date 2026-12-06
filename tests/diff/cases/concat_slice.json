@@ -1,0 +1,17 @@
+{
+  "name": "concat_slice",
+  "sv": "concat_slice.sv",
+  "top": "top",
+  "reset_cycles": 20,
+  "compare": ["cat", "sl", "rep", "q", "y"],
+  "vectors": [
+    {"a": 18, "b": 52, "nib": 5, "idx": 0},
+    {"a": 171, "b": 205, "nib": 10, "idx": 1},
+    {"a": 1, "b": 128, "nib": 15, "idx": 2},
+    {"a": 255, "b": 0, "nib": 3, "idx": 3},
+    {"a": 85, "b": 170, "nib": 8, "idx": 0},
+    {"a": 15, "b": 240, "nib": 1, "idx": 2},
+    {"a": 153, "b": 102, "nib": 12, "idx": 1},
+    {"a": 126, "b": 129, "nib": 6, "idx": 3}
+  ]
+}

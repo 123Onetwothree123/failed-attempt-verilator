@@ -1,0 +1,8 @@
+logs/
+ir/tmp/
+out/
+build/
+__pycache__/
+*.pyc
+*.o
+*.so

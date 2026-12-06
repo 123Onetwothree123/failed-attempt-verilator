@@ -1,0 +1,239 @@
+diff --git a/gen/eir/codegen.py b/gen/eir/codegen.py
+index 8a28464..c994c70 100644
+--- a/gen/eir/codegen.py
++++ b/gen/eir/codegen.py
+@@ -48,15 +48,25 @@ def _type_of(c):
+     return "GsimWideT<%d>" % c
+ 
+ 
+-def _arr_of(c):
++def _arr_of(key):
++    c, bits = key
+     if c == 0:
+-        return "fv64_"
++        return "fv%d_" % bits
+     if c == 1:
+         return "fv128_"
+     return "fvW%d_" % c
+ 
+ 
++def _field_type_of(key):
++    c, bits = key
++    if c == 0:
++        return "uint%d_t" % bits
++    return _type_of(c)
++
++
+ def _zero_of(c):
++    if isinstance(c, tuple):
++        c = c[0]
+     if c <= 1:
+         return "0"
+     return "GsimWideT<%d>{}" % c
+@@ -292,7 +302,8 @@ def _load_groups(path, eir, cap):
+ class _Model:
+     def __init__(self, eir, groups, profile=False, inline=True,
+                  dirty_regs=False, policy="cost", cse_max_ops=0,
+-                 settle_words=_WORDS_PER_FUNC, activation="branch"):
++                 settle_words=_WORDS_PER_FUNC, activation="branch",
++                 field_compact=False, huge_mem=False):
+         self.eir = eir
+         self.profile = profile
+         self.inline_enabled = inline
+@@ -301,6 +312,8 @@ class _Model:
+         self.cse_max_ops = cse_max_ops
+         self.settle_words = settle_words
+         self.activation = activation
++        self.field_compact = field_compact
++        self.huge_mem = huge_mem
+         self.groups = groups
+         self.n_groups = len(groups)
+         self.n_words = max(1, (self.n_groups + _ACTIVE_WIDTH - 1) //
+@@ -532,10 +545,17 @@ class _Model:
+                 continue
+             if self.field.get(nid):
+                 c = self.node_cls[nid]
+-                idx = counts.get(c, 0)
+-                counts[c] = idx + 1
+-                self.field_idx[nid] = (c, idx)
++                bits = 64 if c == 0 else 0
++                if c == 0 and self.field_compact:
++                    width = int(n["width"])
++                    bits = 8 if width <= 8 else 16 if width <= 16 \
++                        else 32 if width <= 32 else 64
++                key = (c, bits)
++                idx = counts.get(key, 0)
++                counts[key] = idx + 1
++                self.field_idx[nid] = (key, idx)
+         self.n_fields = counts
++        self.field_keys = sorted(counts)
+ 
+     def _index_regs(self):
+         eir = self.eir
+@@ -898,8 +918,11 @@ class _Emitter:
+         if m.inlined.get(nid):
+             return self._compute(n["expr"], ctx, cond)
+         if m.field.get(nid):
+-            c, idx = m.field_idx[nid]
+-            return "%s[%d]" % (_arr_of(c), idx)
++            key, idx = m.field_idx[nid]
++            expr = "%s[%d]" % (_arr_of(key), idx)
++            if m.field_compact and key[0] == 0:
++                expr = "((uint64_t)%s)" % expr
++            return expr
+         return "l%d" % nid
+ 
+     def _read_tree(self, t, ctx=None, cond=False):
+@@ -1182,9 +1205,10 @@ class _Emitter:
+             out.append("active_[%d] |= 0x%02X;" % (tw, words[tw]))
+         return out
+ 
+-    def _field_change_lines(self, c, fi, gid, nid):
++    def _field_change_lines(self, key, fi, gid, nid):
+         m = self.m
+-        arr = _arr_of(c)
++        c = key[0]
++        arr = _arr_of(key)
+         targets = m.node_ext.get(nid, [])
+         indent = "  "
+         if m.activation == "branch":
+@@ -1195,7 +1219,7 @@ class _Emitter:
+             out.append(indent + "} }")
+             return out
+         same, words = self._activation_masks(gid, targets)
+-        out = ["%s%s _old = %s[%d];" % (indent, _type_of(c), arr, fi),
++        out = ["%s%s _old = %s[%d];" % (indent, _field_type_of(key), arr, fi),
+                "%s%s[%d] = _n;" % (indent, arr, fi),
+                "%suint64_t _t = (uint64_t)(_n != _old);" % indent]
+         if same:
+@@ -1271,11 +1295,11 @@ class _Emitter:
+             if ctx is not None:
+                 lines.extend(ctx.pre)
+             if m.field.get(nid):
+-                c, fi = m.field_idx[nid]
++                key, fi = m.field_idx[nid]
+                 lines.append("{ uint64_t _a = %s;" % addr)
+-                lines.append("  %s _n = %s;" % (_type_of(c), val))
++                lines.append("  %s _n = %s;" % (_type_of(key[0]), val))
+                 lines.extend(self._field_change_lines(
+-                    c, fi, m.group_of_node[nid], nid))
++                    key, fi, m.group_of_node[nid], nid))
+             else:
+                 lines.append("{ uint64_t _a = %s;" % addr)
+                 lines.append("  l%d = %s;" % (nid, val))
+@@ -1287,10 +1311,10 @@ class _Emitter:
+         if ctx is not None:
+             lines.extend(ctx.pre)
+         if m.field.get(nid):
+-            c, fi = m.field_idx[nid]
+-            lines.append("{ %s _n = %s;" % (_type_of(c), expr))
++            key, fi = m.field_idx[nid]
++            lines.append("{ %s _n = %s;" % (_type_of(key[0]), expr))
+             lines.extend(self._field_change_lines(
+-                c, fi, m.group_of_node[nid], nid))
++                key, fi, m.group_of_node[nid], nid))
+         else:
+             lines.append("l%d = %s;" % (nid, expr))
+ 
+@@ -1416,9 +1440,9 @@ class _Emitter:
+         for k in range(self._n_chunks()):
+             add("  void settle_c%d();" % k)
+         add("")
+-        for c in m.classes:
++        for c in m.field_keys:
+             add("  std::array<%s, %d> %s;"
+-                % (_type_of(c), m.n_fields.get(c, 0), _arr_of(c)))
++                % (_field_type_of(c), m.n_fields.get(c, 0), _arr_of(c)))
+         for c in m.classes:
+             add("  std::array<%s, %d> reg%d_;"
+                 % (_type_of(c), m.n_regs.get(c, 0), c))
+@@ -1497,7 +1521,21 @@ class _Emitter:
+         add("#include <string>")
+         add("#include <vector>")
+         add("#include <array>")
++        if m.huge_mem:
++            add("#include <sys/mman.h>")
+         add("")
++        if m.huge_mem:
++            add("static inline void gs_madvise_huge(void* p, size_t n) {")
++            add("#ifdef __linux__")
++            add("  if (n < (size_t)(2 << 20)) return;")
++            add("  size_t b = (size_t)p & ~(size_t)4095;")
++            add("  size_t e = ((size_t)p + n + 4095) & ~(size_t)4095;")
++            add("  madvise((void*)b, e - b, MADV_HUGEPAGE);")
++            add("#else")
++            add("  (void)p; (void)n;")
++            add("#endif")
++            add("}")
++            add("")
+         add(self.helpers)
+         add("")
+ 
+@@ -1660,7 +1698,7 @@ class _Emitter:
+             add("  std::abort();")
+         add("  cycle_ = 0;")
+         add("  finished_ = false;")
+-        for c in m.classes:
++        for c in m.field_keys:
+             add("  %s.fill(%s);" % (_arr_of(c), _zero_of(c)))
+         for c in m.classes:
+             add("  reg%d_.fill(%s);" % (c, _zero_of(c)))
+@@ -1692,6 +1730,11 @@ class _Emitter:
+                 else 0
+             add("  mem_%s.assign(%d, %s);"
+                 % (m.mem_name[v["id"]], depth, _zero_of(m.mem_cls[v["id"]])))
++            if m.huge_mem:
++                add("  gs_madvise_huge(mem_%s.data(), "
++                    "mem_%s.size() * sizeof(mem_%s[0]));"
++                    % (m.mem_name[v["id"]], m.mem_name[v["id"]],
++                       m.mem_name[v["id"]]))
+         if m.profile:
+             add("  profile_groups_checked_ = 0;")
+             add("  profile_groups_active_ = 0;")
+@@ -1775,7 +1818,7 @@ class _Emitter:
+                     expr = "reg%d_[%d]" % (c, idx)
+                 else:
+                     fc, fi = m.field_idx[nid]
+-                    c = fc
++                    c = fc[0]
+                     expr = "%s[%d]" % (_arr_of(fc), fi)
+                 if width <= 64:
+                     add("  return %s;" % self._cvt(expr, c, 0))
+@@ -1894,14 +1937,16 @@ class _Emitter:
+ 
+ def generate(eir_path, out_dir, groups_path="auto", cap=35, profile=False,
+              inline=True, dirty_regs=False, policy="cost", cse_max_ops=0,
+-             settle_words=_WORDS_PER_FUNC, activation="branch"):
++             settle_words=_WORDS_PER_FUNC, activation="branch",
++             field_compact=False, huge_mem=False):
+     obj = _load_json(eir_path)
+     eir = _Eir(obj)
+     groups = _load_groups(groups_path, eir, cap)
+     model = _Model(eir, groups, profile=profile, inline=inline,
+                    dirty_regs=dirty_regs, policy=policy,
+                    cse_max_ops=cse_max_ops, settle_words=settle_words,
+-                   activation=activation)
++                   activation=activation, field_compact=field_compact,
++                   huge_mem=huge_mem)
+     emitter = _Emitter(model)
+     emitter.generate(out_dir)
+     return model
+@@ -1921,13 +1966,17 @@ def main(argv=None):
+     p.add_argument("--settle-chunk", type=int, default=_WORDS_PER_FUNC)
+     p.add_argument("--activation", choices=("branch", "maskor", "hybrid"),
+                    default="branch")
++    p.add_argument("--field-compact", action="store_true")
++    p.add_argument("--huge-mem", action="store_true")
+     args = p.parse_args(argv)
+     model = generate(args.eir, args.out, groups_path=args.groups,
+                      cap=args.cap, profile=args.profile,
+                      inline=not args.no_inline, dirty_regs=args.dirty_regs,
+                      policy=args.policy, cse_max_ops=args.cse_max_ops,
+                      settle_words=args.settle_chunk,
+-                     activation=args.activation)
++                     activation=args.activation,
++                     field_compact=args.field_compact,
++                     huge_mem=args.huge_mem)
+     print(json.dumps(model.stats, sort_keys=True, indent=2))
+     return 0
+ 

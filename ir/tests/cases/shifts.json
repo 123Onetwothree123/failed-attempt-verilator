@@ -1,0 +1,14 @@
+{
+  "top": "top",
+  "reset_cycles": 0,
+  "compare": ["shl_o", "shr_o", "sar_o"],
+  "vectors": [
+    {"a": 1, "sh": 0},
+    {"a": 129, "sh": 1},
+    {"a": 255, "sh": 2},
+    {"a": 16, "sh": 4},
+    {"a": 255, "sh": 7},
+    {"a": 0, "sh": 3}
+  ],
+  "facts": {"has_ops": ["shl", "shr", "sar"]}
+}

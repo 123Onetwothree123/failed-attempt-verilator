@@ -1,0 +1,13 @@
+{
+  "top": "top",
+  "reset_cycles": 0,
+  "compare": ["lt_s", "lt_u", "div_s", "mod_s", "sar_o"],
+  "vectors": [
+    {"sa": 248, "sb": 3, "ua": 16, "ub": 3},
+    {"sa": 5, "sb": 254, "ua": 5, "ub": 2},
+    {"sa": 127, "sb": 1, "ua": 127, "ub": 1},
+    {"sa": 156, "sb": 253, "ua": 156, "ub": 253},
+    {"sa": 0, "sb": 1, "ua": 0, "ub": 1}
+  ],
+  "facts": {"has_ops": ["lt", "div", "mod", "sar"]}
+}

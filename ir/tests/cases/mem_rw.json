@@ -1,0 +1,31 @@
+{
+  "top": "top",
+  "reset_cycles": 2,
+  "compare": ["rdata", "q"],
+  "vectors": [
+    {"we": 1, "waddr": 0, "wdata": 3, "raddr": 0},
+    {"we": 1, "waddr": 1, "wdata": 10, "raddr": 1},
+    {"we": 1, "waddr": 2, "wdata": 17, "raddr": 2},
+    {"we": 1, "waddr": 3, "wdata": 24, "raddr": 3},
+    {"we": 1, "waddr": 4, "wdata": 31, "raddr": 4},
+    {"we": 1, "waddr": 5, "wdata": 38, "raddr": 5},
+    {"we": 1, "waddr": 6, "wdata": 45, "raddr": 6},
+    {"we": 1, "waddr": 7, "wdata": 52, "raddr": 7},
+    {"we": 1, "waddr": 8, "wdata": 59, "raddr": 8},
+    {"we": 1, "waddr": 9, "wdata": 66, "raddr": 9},
+    {"we": 1, "waddr": 10, "wdata": 73, "raddr": 10},
+    {"we": 1, "waddr": 11, "wdata": 80, "raddr": 11},
+    {"we": 1, "waddr": 12, "wdata": 87, "raddr": 12},
+    {"we": 1, "waddr": 13, "wdata": 94, "raddr": 13},
+    {"we": 1, "waddr": 14, "wdata": 101, "raddr": 14},
+    {"we": 1, "waddr": 15, "wdata": 108, "raddr": 15},
+    {"we": 0, "waddr": 0, "wdata": 0, "raddr": 0},
+    {"we": 0, "waddr": 0, "wdata": 0, "raddr": 5},
+    {"we": 0, "waddr": 0, "wdata": 0, "raddr": 15},
+    {"we": 1, "waddr": 3, "wdata": 238, "raddr": 3},
+    {"we": 0, "waddr": 0, "wdata": 0, "raddr": 3},
+    {"we": 1, "waddr": 7, "wdata": 153, "raddr": 7},
+    {"we": 0, "waddr": 0, "wdata": 0, "raddr": 7}
+  ],
+  "facts": {"has_ops": ["mem_read", "mem_write"], "min_ops": {"mem_read": 1, "mem_write": 1}}
+}

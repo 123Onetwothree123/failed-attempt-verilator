@@ -1,0 +1,22 @@
+{
+  "name": "dormant_branch",
+  "sv": "dormant_branch.sv",
+  "top": "top",
+  "reset_cycles": 20,
+  "compare": ["q", "y"],
+  "vectors": [
+    {"mode": 0, "a": 1, "b": 2},
+    {"mode": 0, "a": 3, "b": 4},
+    {"mode": 0, "a": 5, "b": 6},
+    {"mode": 1, "a": 7, "b": 8},
+    {"mode": 1, "a": 9, "b": 10},
+    {"mode": 1, "a": 9, "b": 10},
+    {"mode": 0, "a": 11, "b": 12},
+    {"mode": 0, "a": 0, "b": 0},
+    {"mode": 0, "a": 0, "b": 0},
+    {"mode": 1, "a": 2, "b": 3},
+    {"mode": 1, "a": 2, "b": 3},
+    {"mode": 0, "a": 4, "b": 5},
+    {"mode": 1, "a": 6, "b": 7}
+  ]
+}

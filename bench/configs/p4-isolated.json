@@ -1,0 +1,10 @@
+{
+  "configs": [
+    {"name": "O3", "flags": "-O3 -std=c++17",
+     "note": "frozen chunk-4 model, plain -O3 gate candidate"},
+    {"name": "noplt", "flags": "-O3 -std=c++17 -fno-plt",
+     "note": "portable optional add-on: direct GOT-free calls; no ISA change"},
+    {"name": "LTO", "flags": "-O3 -std=c++17 -flto",
+     "note": "portable optional add-on; needs the GCC linker plugin"}
+  ]
+}

@@ -1,0 +1,260 @@
+diff --git a/gen/eir/codegen.py b/gen/eir/codegen.py
+index d2418a7..2b3c756 100644
+--- a/gen/eir/codegen.py
++++ b/gen/eir/codegen.py
+@@ -356,7 +356,9 @@ class _Model:
+                  pass_profile=False, lazy_pre=True, dispatch="chain",
+                  commit_changed=True, threads=1, partition="auto",
+                  absorb="defer", field_cache="off", field_cache_max=32,
+-                 field_cache_subset="all"):
++                 field_cache_subset="all", act_batch=False,
++                 act_batch_min=3, always_active=(), compress_narrow=False,
++                 compress_nids=()):
+         self.eir = eir
+         self.profile = profile
+         self.profile_mt = "none"
+@@ -367,6 +369,14 @@ class _Model:
+         self.field_cache = field_cache
+         self.field_cache_max = field_cache_max
+         self.field_cache_subset = field_cache_subset
++        self.act_batch = act_batch
++        self.act_batch_min = act_batch_min
++        self.always_active = set(always_active)
++        self.compress_narrow = compress_narrow
++        self.compress_nids = set(compress_nids)
++        self.field_store = {}
++        self.n_fields_narrow = {}
++        self._act_accum = None
+         self.inline_enabled = inline
+         self.dirty_regs = dirty_regs
+         self.policy = policy
+@@ -383,6 +393,10 @@ class _Model:
+         self.mt = self.threads > 1
+         if self.mt and profile:
+             raise ValueError("--profile requires --threads 1")
++        if self.mt and (compress_narrow or compress_nids):
++            raise ValueError("--compress-narrow requires --threads 1")
++        if (compress_narrow or compress_nids) and activation != "maskor":
++            raise ValueError("--compress-narrow requires maskor activation")
+         self.unsupported = []
+ 
+         self._index_vars()
+@@ -614,7 +628,16 @@ class _Model:
+                 continue
+             if self.field.get(nid):
+                 c = self.node_cls[nid]
+-                if self.mt and self.field_atomic.get(nid, False):
++                if c == 0 and ((self.compress_nids and
++                                nid in self.compress_nids) or
++                               (self.compress_narrow and
++                                int(n.get("width", 64)) <= 32)):
++                    w = int(n.get("width", 64))
++                    nb = 1 if w <= 8 else 2 if w <= 16 else 4
++                    idx = self.n_fields_narrow.get(nb, 0)
++                    self.n_fields_narrow[nb] = idx + 1
++                    self.field_store[nid] = (nb, idx)
++                elif self.mt and self.field_atomic.get(nid, False):
+                     idx = acounts.get(c, 0)
+                     acounts[c] = idx + 1
+                     self.field_aidx[nid] = (c, idx)
+@@ -1175,6 +1198,9 @@ class _Emitter:
+ 
+     def _field_read(self, nid):
+         m = self.m
++        st = m.field_store.get(nid)
++        if st is not None:
++            return "((uint64_t)fv%d_[%d])" % (st[0] * 8, st[1])
+         if self._field_is_atomic(nid):
+             c, idx = m.field_aidx[nid]
+             return "%s[%d].load(std::memory_order_relaxed)" % (
+@@ -1187,6 +1213,10 @@ class _Emitter:
+ 
+     def _field_write(self, nid, val):
+         m = self.m
++        st = m.field_store.get(nid)
++        if st is not None:
++            return "fv%d_[%d] = (uint%d_t)(%s)" % (
++                st[0] * 8, st[1], st[0] * 8, val)
+         if self._field_is_atomic(nid):
+             c, idx = m.field_aidx[nid]
+             return "%s[%d].store(%s, std::memory_order_relaxed)" % (
+@@ -1544,9 +1574,16 @@ class _Emitter:
+                 out.append("%s}" % indent)
+             out.append("%s}" % indent)
+             return out
+-        c, fi = m.field_idx[nid]
+-        arr = _arr_of(c)
+-        local = self._field_cache.get((c, fi))
++        stored = nid in m.field_store
++        if stored:
++            c = m.node_cls[nid]
++            fi = 0
++            arr = ""
++            local = None
++        else:
++            c, fi = m.field_idx[nid]
++            arr = _arr_of(c)
++            local = self._field_cache.get((c, fi))
+         if m.activation == "branch":
+             out = ["%sif (_n != %s[%d]) { %s[%d] = _n;"
+                    % (indent, arr, fi, arr, fi)]
+@@ -1559,6 +1596,11 @@ class _Emitter:
+             out = ["%s%s _old = %s;" % (indent, _type_of(c), local),
+                    "%s%s = _n;" % (indent, local),
+                    "%suint64_t _t = (uint64_t)(_n != _old);" % indent]
++        elif stored:
++            out = ["%s%s _old = %s;" % (indent, _type_of(c),
++                                        self._field_read(nid)),
++                   "%s%s;" % (indent, self._field_write(nid, "_n")),
++                   "%suint64_t _t = (uint64_t)(_n != _old);" % indent]
+         else:
+             out = ["%s%s _old = %s[%d];" % (indent, _type_of(c), arr, fi),
+                    "%s%s[%d] = _n;" % (indent, arr, fi),
+@@ -1576,6 +1618,15 @@ class _Emitter:
+                 out.append("%s  active_[%d] |= 0x%02X;"
+                            % (indent, tw, words[tw]))
+             out.append("%s}" % indent)
++        elif self._act_accum:
++            for tw in sorted(words):
++                acc = self._act_accum.get(tw)
++                if acc is not None:
++                    out.append("%s%s |= (uint8_t)(0x%02X & (0 - _t));"
++                               % (indent, acc, words[tw]))
++                else:
++                    out.append("%sactive_[%d] |= (uint8_t)(0x%02X & "
++                               "(0 - _t));" % (indent, tw, words[tw]))
+         else:
+             for tw in sorted(words):
+                 out.append("%sactive_[%d] |= (uint8_t)(0x%02X & (0 - _t));"
+@@ -1864,6 +1915,9 @@ class _Emitter:
+             for c in m.classes:
+                 add("  std::array<%s, %d> %s;"
+                     % (_type_of(c), m.n_fields.get(c, 0), _arr_of(c)))
++        for nb in sorted(m.n_fields_narrow):
++            add("  std::array<uint%d_t, %d> fv%d_;"
++                % (nb * 8, m.n_fields_narrow[nb], nb * 8))
+         for c in m.classes:
+             add("  std::array<%s, %d> reg%d_;"
+                 % (_type_of(c), m.n_regs.get(c, 0), c))
+@@ -2510,6 +2564,23 @@ class _Emitter:
+                             if n["kind"] in ("comb", "mem_read"):
+                                 body.append("%s l%d;"
+                                             % (_type_of(m.node_cls[nid]), nid))
++                        acc = None
++                        if (m.act_batch and not m.mt and
++                                m.activation == "maskor"):
++                            counts = {}
++                            for nid in m.group_nodes[gid]:
++                                if m.inlined.get(nid) or not m.field.get(nid):
++                                    continue
++                                for tg in m.node_ext.get(nid, []):
++                                    tw = tg // _ACTIVE_WIDTH
++                                    if tw != w:
++                                        counts[tw] = counts.get(tw, 0) + 1
++                            acc = {tw: "_aw%d" % tw
++                                   for tw, c in counts.items()
++                                   if c >= m.act_batch_min}
++                            for tw in sorted(acc):
++                                body.append("uint8_t %s = 0;" % acc[tw])
++                        self._act_accum = acc
+                         cand = self._group_candidates(gid)
+                         ctx = _CseCtx(cand) if cand else None
+                         for nid in m.group_nodes[gid]:
+@@ -2518,6 +2589,11 @@ class _Emitter:
+                             self._emit_node_assign(nid, body, ctx)
+                         for sid in m.group_sinks[gid]:
+                             self._emit_sink(sid, body, ctx)
++                        self._act_accum = None
++                        if acc:
++                            for tw in sorted(acc):
++                                body.append("active_[%d] |= %s;"
++                                            % (tw, acc[tw]))
+                         if not body:
+                             continue
+                         ops = m.group_ops(gid)
+@@ -2589,6 +2665,8 @@ class _Emitter:
+                                     "profile_groups_active_++; "
+                                     "profile_ops_evaluated_ += %d;"
+                                     % (1 << b, ops))
++                            elif gid in m.always_active:
++                                add("    {")
+                             else:
+                                 add("    if (f & 0x%02X) {" % (1 << b))
+                             for ln in body:
+@@ -2769,6 +2847,8 @@ class _Emitter:
+             add("  in_dirty_ = true;")
+         for c in m.classes:
+             add("  %s.fill(%s);" % (_arr_of(c), _zero_of(c)))
++        for nb in sorted(m.n_fields_narrow):
++            add("  fv%d_.fill(0);" % (nb * 8))
+         if m.mt:
+             for c in m.classes:
+                 if m.n_fields_a.get(c, 0):
+@@ -2969,7 +3049,9 @@ class _Emitter:
+                     _vid, c, idx = m.reg_slot[nid]
+                     expr = "reg%d_[%d]" % (c, idx)
+                 else:
+-                    if self._field_is_atomic(nid):
++                    if nid in m.field_store:
++                        pass
++                    elif self._field_is_atomic(nid):
+                         c, _fi = m.field_aidx[nid]
+                     else:
+                         c, _fi = m.field_idx[nid]
+@@ -3095,7 +3177,9 @@ def generate(eir_path, out_dir, groups_path="auto", cap=35, profile=False,
+              pass_profile=False, lazy_pre=True, dispatch="chain",
+              group_heat=None, commit_changed=True, threads=1,
+              partition="auto", absorb="defer", field_cache="off",
+-             field_cache_max=32, field_cache_subset="all"):
++             field_cache_max=32, field_cache_subset="all",
++             act_batch=False, act_batch_min=3, always_active=(),
++             compress_narrow=False, compress_nids=()):
+     obj = _load_json(eir_path)
+     eir = _Eir(obj)
+     groups = _load_groups(groups_path, eir, cap)
+@@ -3112,7 +3196,10 @@ def generate(eir_path, out_dir, groups_path="auto", cap=35, profile=False,
+                    commit_changed=commit_changed, threads=threads,
+                    partition=partition, absorb=absorb,
+                    field_cache=field_cache, field_cache_max=field_cache_max,
+-                   field_cache_subset=field_cache_subset)
++                   field_cache_subset=field_cache_subset,
++                   act_batch=act_batch, act_batch_min=act_batch_min,
++                   always_active=always_active, compress_narrow=compress_narrow,
++                   compress_nids=compress_nids)
+     emitter = _Emitter(model)
+     emitter.generate(out_dir)
+     return model
+@@ -3152,7 +3239,19 @@ def main(argv=None):
+     p.add_argument("--partition", default="auto")
+     p.add_argument("--mt-absorb", choices=("defer", "poll", "bitmap"),
+                    default="defer")
++    p.add_argument("--act-batch", action="store_true")
++    p.add_argument("--act-batch-min", type=int, default=3)
++    p.add_argument("--always-active", default="")
++    p.add_argument("--compress-narrow", action="store_true")
++    p.add_argument("--compress-fields", default="")
+     args = p.parse_args(argv)
++    always = [int(x) for x in args.always_active.split(",") if x]
++    if always and args.pass_profile:
++        p.error("--always-active cannot be combined with --pass-profile")
++    cnids = set()
++    if args.compress_fields:
++        with open(args.compress_fields) as f:
++            cnids = {int(x) for x in f.read().split()}
+     model = generate(args.eir, args.out, groups_path=args.groups,
+                      cap=args.cap, profile=args.profile,
+                      inline=not args.no_inline, dirty_regs=args.dirty_regs,
+@@ -3167,7 +3266,12 @@ def main(argv=None):
+                      absorb=args.mt_absorb,
+                      field_cache=args.field_cache,
+                      field_cache_max=args.field_cache_max,
+-                     field_cache_subset=args.field_cache_subset)
++                     field_cache_subset=args.field_cache_subset,
++                     act_batch=args.act_batch,
++                     act_batch_min=args.act_batch_min,
++                     always_active=always,
++                     compress_narrow=args.compress_narrow,
++                     compress_nids=cnids)
+     print(json.dumps(model.stats, sort_keys=True, indent=2))
+     return 0
+ 

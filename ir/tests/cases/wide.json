@@ -1,0 +1,12 @@
+{
+  "top": "top",
+  "reset_cycles": 2,
+  "compare": ["sum", "q", "hi"],
+  "vectors": [
+    {"a": "0x0123456789abcdef01234567", "b": "0x000000000000000000000001"},
+    {"a": "0xffffffffffffffffffffffff", "b": "0x000000000000000000000001"},
+    {"a": "0x800000000000000000000000", "b": "0x800000000000000000000000"},
+    {"a": "0x0000000000000000deadbeef", "b": "0x0000000000000000cafebabe"}
+  ],
+  "facts": {"has_ops": ["add", "xor", "slice"], "min_max_width": 97}
+}

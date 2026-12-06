@@ -1,0 +1,32 @@
+{
+  "name": "unary_reduce",
+  "sv": "unary_reduce.sv",
+  "top": "top",
+  "reset_cycles": 20,
+  "compare": [
+    "neg_o",
+    "not_o",
+    "mul_o",
+    "redand_o",
+    "redor_o",
+    "redxor_o",
+    "land_o",
+    "lor_o",
+    "lnot_o",
+    "q"
+  ],
+  "vectors": [
+    {"a": 0, "b": 0},
+    {"a": 255, "b": 255},
+    {"a": 128, "b": 1},
+    {"a": 127, "b": 2},
+    {"a": 5, "b": 128},
+    {"a": 249, "b": 15},
+    {"a": 1, "b": 170},
+    {"a": 254, "b": 85},
+    {"a": 100, "b": 7},
+    {"a": 200, "b": 254},
+    {"a": 15, "b": 16},
+    {"a": 240, "b": 64}
+  ]
+}

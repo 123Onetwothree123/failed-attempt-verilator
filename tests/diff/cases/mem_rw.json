@@ -1,0 +1,21 @@
+{
+  "name": "mem_rw",
+  "sv": "mem_rw.sv",
+  "top": "top",
+  "reset_cycles": 20,
+  "compare": ["rdata", "q"],
+  "vectors": [
+    {"we": 1, "addr": 0, "wdata": 17, "raddr": 0},
+    {"we": 0, "addr": 0, "wdata": 0, "raddr": 0},
+    {"we": 1, "addr": 1, "wdata": 34, "raddr": 1},
+    {"we": 1, "addr": 1, "wdata": 51, "raddr": 1},
+    {"we": 0, "addr": 0, "wdata": 0, "raddr": 1},
+    {"we": 0, "addr": 0, "wdata": 0, "raddr": 2},
+    {"we": 1, "addr": 2, "wdata": 68, "raddr": 2},
+    {"we": 0, "addr": 0, "wdata": 0, "raddr": 2},
+    {"we": 1, "addr": 0, "wdata": 85, "raddr": 0},
+    {"we": 0, "addr": 0, "wdata": 0, "raddr": 0},
+    {"we": 0, "addr": 0, "wdata": 0, "raddr": 1},
+    {"we": 0, "addr": 0, "wdata": 0, "raddr": 2}
+  ]
+}

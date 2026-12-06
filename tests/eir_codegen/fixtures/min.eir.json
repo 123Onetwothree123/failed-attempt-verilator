@@ -1,0 +1,283 @@
+{
+  "format": "gsim-sv-eir",
+  "version": 1,
+  "design": "min",
+  "clock": "clock",
+  "reset": "reset",
+  "reset_active_high": true,
+  "vars": [
+    {
+      "id": 0,
+      "name": "clock",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 1,
+      "name": "reset",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 2,
+      "name": "we",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 3,
+      "name": "addr",
+      "width": 4,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 4,
+      "name": "wdata",
+      "width": 8,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 5,
+      "name": "raddr",
+      "width": 4,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 6,
+      "name": "rdata",
+      "width": 8,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 7,
+      "name": "q",
+      "width": 8,
+      "signed": false,
+      "kind": "reg",
+      "top": true,
+      "direction": "output",
+      "init": "0"
+    },
+    {
+      "id": 8,
+      "name": "mem",
+      "width": 8,
+      "signed": false,
+      "kind": "mem",
+      "top": false,
+      "array": {
+        "depth": 16
+      }
+    },
+    {
+      "id": 9,
+      "name": "s",
+      "width": 8,
+      "signed": false,
+      "kind": "wire",
+      "top": false
+    }
+  ],
+  "nodes": [
+    {
+      "id": 0,
+      "kind": "input",
+      "width": 1,
+      "signed": false,
+      "var": 2,
+      "mem": null,
+      "expr": null,
+      "loc": "min.sv:2"
+    },
+    {
+      "id": 1,
+      "kind": "input",
+      "width": 4,
+      "signed": false,
+      "var": 3,
+      "mem": null,
+      "expr": null,
+      "loc": "min.sv:2"
+    },
+    {
+      "id": 2,
+      "kind": "input",
+      "width": 8,
+      "signed": false,
+      "var": 4,
+      "mem": null,
+      "expr": null,
+      "loc": "min.sv:2"
+    },
+    {
+      "id": 3,
+      "kind": "input",
+      "width": 4,
+      "signed": false,
+      "var": 5,
+      "mem": null,
+      "expr": null,
+      "loc": "min.sv:2"
+    },
+    {
+      "id": 4,
+      "kind": "input",
+      "width": 1,
+      "signed": false,
+      "var": 1,
+      "mem": null,
+      "expr": null,
+      "loc": "min.sv:2"
+    },
+    {
+      "id": 5,
+      "kind": "input",
+      "width": 1,
+      "signed": false,
+      "var": 0,
+      "mem": null,
+      "expr": null,
+      "loc": "min.sv:2"
+    },
+    {
+      "id": 6,
+      "kind": "mem_read",
+      "width": 8,
+      "signed": false,
+      "var": 6,
+      "mem": 8,
+      "expr": {
+        "node": 3
+      },
+      "loc": "min.sv:3"
+    },
+    {
+      "id": 7,
+      "kind": "comb",
+      "width": 8,
+      "signed": false,
+      "var": null,
+      "mem": null,
+      "expr": {
+        "op": "add",
+        "width": 8,
+        "signed": false,
+        "args": [
+          {
+            "node": 6
+          },
+          {
+            "const": "1",
+            "width": 8,
+            "signed": false
+          }
+        ]
+      },
+      "loc": "min.sv:4"
+    },
+    {
+      "id": 8,
+      "kind": "comb",
+      "width": 8,
+      "signed": false,
+      "var": 9,
+      "mem": null,
+      "expr": {
+        "op": "mux",
+        "width": 8,
+        "signed": false,
+        "args": [
+          {
+            "node": 4
+          },
+          {
+            "const": "0",
+            "width": 8,
+            "signed": false
+          },
+          {
+            "node": 7
+          }
+        ]
+      },
+      "loc": "min.sv:5"
+    },
+    {
+      "id": 9,
+      "kind": "reg",
+      "width": 8,
+      "signed": false,
+      "var": 7,
+      "mem": null,
+      "expr": {
+        "node": 8
+      },
+      "loc": "min.sv:6"
+    }
+  ],
+  "sinks": [
+    {
+      "id": 0,
+      "kind": "mem_write",
+      "mem": 8,
+      "addr": {
+        "node": 1
+      },
+      "data": {
+        "node": 2
+      },
+      "enable": {
+        "node": 0
+      }
+    },
+    {
+      "id": 1,
+      "kind": "fwrite",
+      "fd": 2,
+      "format": "a=%h d=%h\n",
+      "args": [
+        {
+          "node": 3
+        },
+        {
+          "node": 6
+        }
+      ],
+      "enable": {
+        "node": 0
+      }
+    }
+  ],
+  "outputs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "stats": {}
+}

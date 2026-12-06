@@ -1,0 +1,12 @@
+{
+  "top": "top",
+  "reset_cycles": 0,
+  "compare": ["sum", "xr", "y"],
+  "vectors": [
+    {"a": 1, "b": 2, "s": 1},
+    {"a": 16, "b": 32, "s": 0},
+    {"a": 255, "b": 1, "s": 1},
+    {"a": 170, "b": 85, "s": 0}
+  ],
+  "facts": {"has_ops": ["add", "xor", "mux"]}
+}

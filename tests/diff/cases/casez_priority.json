@@ -1,0 +1,21 @@
+{
+  "name": "casez_priority",
+  "sv": "casez_priority.sv",
+  "top": "top",
+  "reset_cycles": 20,
+  "compare": ["q"],
+  "vectors": [
+    {"sel": 0},
+    {"sel": 1},
+    {"sel": 2},
+    {"sel": 3},
+    {"sel": 1},
+    {"sel": 3},
+    {"sel": 2},
+    {"sel": 0},
+    {"sel": 3},
+    {"sel": 1},
+    {"sel": 2},
+    {"sel": 3}
+  ]
+}

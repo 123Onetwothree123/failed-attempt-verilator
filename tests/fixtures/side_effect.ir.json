@@ -1,0 +1,136 @@
+{
+  "format": "gsim-sv-ir",
+  "version": 1,
+  "design": "side_effect",
+  "clock": "clock",
+  "reset": "reset",
+  "reset_active_high": true,
+  "vars": [
+    {
+      "id": 0,
+      "name": "clock",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 1,
+      "name": "reset",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 2,
+      "name": "ch",
+      "width": 8,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 3,
+      "name": "v",
+      "width": 8,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    }
+  ],
+  "ops": [
+    {
+      "id": 0,
+      "op": "var",
+      "width": 8,
+      "args": [],
+      "var": 2
+    },
+    {
+      "id": 1,
+      "op": "slice",
+      "width": 4,
+      "args": [
+        0
+      ],
+      "lsb": 0
+    },
+    {
+      "id": 2,
+      "op": "const",
+      "width": 8,
+      "args": [],
+      "value": "65"
+    },
+    {
+      "id": 3,
+      "op": "add",
+      "width": 8,
+      "args": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 4,
+      "op": "display",
+      "width": 8,
+      "args": [],
+      "format": "U=%c\n",
+      "fmt_args": [
+        3
+      ]
+    },
+    {
+      "id": 5,
+      "op": "fwrite",
+      "width": 8,
+      "args": [],
+      "fd": 2,
+      "format": "dbg=%x\n",
+      "fmt_args": [
+        0
+      ]
+    },
+    {
+      "id": 6,
+      "op": "zext",
+      "width": 8,
+      "args": [
+        0
+      ],
+      "dst": 3
+    },
+    {
+      "id": 7,
+      "op": "finish",
+      "width": 1,
+      "args": []
+    }
+  ],
+  "drivers": [
+    {
+      "var": 3,
+      "op": 6
+    }
+  ],
+  "outputs": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "stats": {
+    "n_vars": 4,
+    "n_ops": 8,
+    "n_regs": 0,
+    "n_mems": 0,
+    "max_width": 8,
+    "unsupported": []
+  }
+}

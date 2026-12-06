@@ -1,0 +1,13 @@
+{
+  "top": "top",
+  "reset_cycles": 2,
+  "compare": ["y0", "y1", "s"],
+  "vectors": [
+    {"en0": 0, "en1": 0, "a": 1, "b": 2},
+    {"en0": 1, "en1": 0, "a": 16, "b": 32},
+    {"en0": 0, "en1": 1, "a": 48, "b": 64},
+    {"en0": 1, "en1": 1, "a": 255, "b": 1},
+    {"en0": 0, "en1": 0, "a": 5, "b": 6}
+  ],
+  "facts": {"has_ops": ["reg_next", "add"], "var_name_contains": ["u0.", "u1."], "min_ops": {"reg_next": 2}}
+}

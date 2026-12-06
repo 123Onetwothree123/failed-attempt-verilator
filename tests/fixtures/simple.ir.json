@@ -1,0 +1,42 @@
+{
+  "format": "gsim-sv-ir",
+  "version": 1,
+  "design": "top",
+  "clock": "clock",
+  "reset": "reset",
+  "reset_active_high": true,
+  "vars": [
+    {"id": 0, "name": "clock", "width": 1, "signed": false, "kind": "input", "top": true, "direction": "input"},
+    {"id": 1, "name": "reset", "width": 1, "signed": false, "kind": "input", "top": true, "direction": "input"},
+    {"id": 2, "name": "a", "width": 8, "signed": false, "kind": "input", "top": true, "direction": "input"},
+    {"id": 3, "name": "b", "width": 8, "signed": false, "kind": "input", "top": true, "direction": "input"},
+    {"id": 4, "name": "y", "width": 8, "signed": false, "kind": "output", "top": true, "direction": "output"},
+    {"id": 5, "name": "q", "width": 8, "signed": false, "kind": "reg", "top": true, "direction": "output", "init": "0", "reset": {"signal": 1, "value": "0", "active_high": true}},
+    {"id": 6, "name": "s", "width": 8, "signed": false, "kind": "wire", "top": false}
+  ],
+  "ops": [
+    {"id": 0, "op": "var", "width": 8, "signed": false, "args": [], "var": 2, "loc": "simple.sv:2"},
+    {"id": 1, "op": "var", "width": 8, "signed": false, "args": [], "var": 3, "loc": "simple.sv:2"},
+    {"id": 2, "op": "var", "width": 1, "signed": false, "args": [], "var": 1, "loc": "simple.sv:6"},
+    {"id": 3, "op": "slice", "width": 1, "signed": false, "args": [0], "lsb": 0, "loc": "simple.sv:4"},
+    {"id": 4, "op": "add", "width": 8, "signed": false, "args": [0, 1], "dst": 6, "loc": "simple.sv:3"},
+    {"id": 5, "op": "xor", "width": 8, "signed": false, "args": [0, 1], "loc": "simple.sv:4"},
+    {"id": 6, "op": "mux", "width": 8, "signed": false, "args": [3, 4, 5], "dst": 4, "loc": "simple.sv:4"},
+    {"id": 7, "op": "const", "width": 8, "signed": false, "args": [], "value": "0", "loc": "simple.sv:6"},
+    {"id": 8, "op": "mux", "width": 8, "signed": false, "args": [2, 7, 6], "loc": "simple.sv:6"},
+    {"id": 9, "op": "reg_next", "width": 8, "signed": false, "args": [8], "reg": 5, "loc": "simple.sv:6"}
+  ],
+  "drivers": [
+    {"var": 4, "op": 6},
+    {"var": 6, "op": 4}
+  ],
+  "outputs": [0, 1, 2, 3, 4, 5],
+  "stats": {
+    "n_vars": 7,
+    "n_ops": 10,
+    "n_regs": 1,
+    "n_mems": 0,
+    "max_width": 8,
+    "unsupported": []
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "format": "gsim-sv-ir",
+  "version": 1,
+  "design": "bits",
+  "clock": "clock",
+  "reset": "reset",
+  "reset_active_high": true,
+  "vars": [
+    {
+      "id": 0,
+      "name": "clock",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 1,
+      "name": "reset",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 2,
+      "name": "a",
+      "width": 16,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 3,
+      "name": "b",
+      "width": 4,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 4,
+      "name": "y_slice",
+      "width": 8,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 5,
+      "name": "y_shl",
+      "width": 16,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 6,
+      "name": "y_shr",
+      "width": 16,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 7,
+      "name": "y_sar",
+      "width": 16,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 8,
+      "name": "y_cat",
+      "width": 20,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 9,
+      "name": "y_zext",
+      "width": 8,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 10,
+      "name": "y_rep",
+      "width": 12,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 11,
+      "name": "y_sext",
+      "width": 8,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 12,
+      "name": "y_shr8",
+      "width": 8,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    }
+  ],
+  "ops": [
+    {
+      "id": 0,
+      "op": "var",
+      "width": 16,
+      "args": [],
+      "var": 2
+    },
+    {
+      "id": 1,
+      "op": "var",
+      "width": 4,
+      "args": [],
+      "var": 3
+    },
+    {
+      "id": 2,
+      "op": "slice",
+      "width": 8,
+      "args": [
+        0
+      ],
+      "lsb": 4,
+      "dst": 4
+    },
+    {
+      "id": 3,
+      "op": "shl",
+      "width": 16,
+      "args": [
+        0,
+        1
+      ],
+      "dst": 5
+    },
+    {
+      "id": 4,
+      "op": "shr",
+      "width": 16,
+      "args": [
+        0,
+        1
+      ],
+      "dst": 6
+    },
+    {
+      "id": 5,
+      "op": "sar",
+      "width": 16,
+      "args": [
+        0,
+        1
+      ],
+      "dst": 7
+    },
+    {
+      "id": 6,
+      "op": "concat",
+      "width": 20,
+      "args": [
+        0,
+        1
+      ],
+      "dst": 8
+    },
+    {
+      "id": 7,
+      "op": "zext",
+      "width": 8,
+      "args": [
+        1
+      ],
+      "dst": 9
+    },
+    {
+      "id": 8,
+      "op": "sext",
+      "width": 8,
+      "args": [
+        1
+      ],
+      "dst": 11
+    },
+    {
+      "id": 9,
+      "op": "replicate",
+      "width": 12,
+      "args": [
+        1
+      ],
+      "count": 3,
+      "dst": 10
+    },
+    {
+      "id": 10,
+      "op": "shr",
+      "width": 8,
+      "signed": false,
+      "args": [
+        0,
+        1
+      ],
+      "dst": 12
+    }
+  ],
+  "drivers": [
+    {
+      "var": 4,
+      "op": 2
+    },
+    {
+      "var": 5,
+      "op": 3
+    },
+    {
+      "var": 6,
+      "op": 4
+    },
+    {
+      "var": 7,
+      "op": 5
+    },
+    {
+      "var": 8,
+      "op": 6
+    },
+    {
+      "var": 9,
+      "op": 7
+    },
+    {
+      "var": 10,
+      "op": 9
+    },
+    {
+      "var": 11,
+      "op": 8
+    },
+    {
+      "var": 12,
+      "op": 10
+    }
+  ],
+  "outputs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "stats": {
+    "n_vars": 13,
+    "n_ops": 11,
+    "n_regs": 0,
+    "n_mems": 0,
+    "max_width": 20,
+    "unsupported": []
+  }
+}

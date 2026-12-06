@@ -1,0 +1,12 @@
+{
+  "top": "top",
+  "reset_cycles": 2,
+  "compare": ["cat", "nib", "q"],
+  "vectors": [
+    {"a": 18, "b": 52, "idx": 1},
+    {"a": 171, "b": 205, "idx": 0},
+    {"a": 255, "b": 0, "idx": 6},
+    {"a": 15, "b": 240, "idx": 4}
+  ],
+  "facts": {"has_ops": ["concat", "slice"], "min_ops": {"concat": 1, "slice": 1}}
+}

@@ -1,0 +1,12 @@
+{
+  "top": "top",
+  "reset_cycles": 2,
+  "compare": ["q", "r", "s"],
+  "vectors": [
+    {"a": 1, "b": 2},
+    {"a": 16, "b": 32},
+    {"a": 255, "b": 1},
+    {"a": 127, "b": 128}
+  ],
+  "facts": {"has_ops": ["add", "reg_next"]}
+}

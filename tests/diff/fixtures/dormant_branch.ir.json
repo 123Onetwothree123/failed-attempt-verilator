@@ -1,0 +1,231 @@
+{
+  "format": "gsim-sv-ir",
+  "version": 1,
+  "design": "dormant_branch",
+  "clock": "clock",
+  "reset": "reset",
+  "reset_active_high": true,
+  "vars": [
+    {
+      "id": 0,
+      "name": "clock",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 1,
+      "name": "reset",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 2,
+      "name": "mode",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 3,
+      "name": "a",
+      "width": 8,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 4,
+      "name": "b",
+      "width": 8,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 5,
+      "name": "q",
+      "width": 8,
+      "signed": false,
+      "kind": "reg",
+      "top": true,
+      "direction": "output",
+      "init": "0"
+    },
+    {
+      "id": 6,
+      "name": "y",
+      "width": 8,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    }
+  ],
+  "ops": [
+    {
+      "id": 0,
+      "op": "var",
+      "width": 1,
+      "signed": false,
+      "args": [],
+      "var": 2
+    },
+    {
+      "id": 1,
+      "op": "var",
+      "width": 8,
+      "signed": false,
+      "args": [],
+      "var": 3
+    },
+    {
+      "id": 2,
+      "op": "var",
+      "width": 8,
+      "signed": false,
+      "args": [],
+      "var": 4
+    },
+    {
+      "id": 3,
+      "op": "var",
+      "width": 1,
+      "signed": false,
+      "args": [],
+      "var": 1
+    },
+    {
+      "id": 4,
+      "op": "var",
+      "width": 8,
+      "signed": false,
+      "args": [],
+      "var": 5
+    },
+    {
+      "id": 5,
+      "op": "mul",
+      "width": 8,
+      "signed": false,
+      "args": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 6,
+      "op": "add",
+      "width": 8,
+      "signed": false,
+      "args": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 7,
+      "op": "mux",
+      "width": 8,
+      "signed": false,
+      "args": [
+        0,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 8,
+      "op": "add",
+      "width": 8,
+      "signed": false,
+      "args": [
+        4,
+        7
+      ],
+      "dst": 6
+    },
+    {
+      "id": 9,
+      "op": "xor",
+      "width": 8,
+      "signed": false,
+      "args": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 10,
+      "op": "mux",
+      "width": 8,
+      "signed": false,
+      "args": [
+        0,
+        8,
+        9
+      ]
+    },
+    {
+      "id": 11,
+      "op": "const",
+      "width": 8,
+      "signed": false,
+      "args": [],
+      "value": "0"
+    },
+    {
+      "id": 12,
+      "op": "mux",
+      "width": 8,
+      "signed": false,
+      "args": [
+        3,
+        11,
+        10
+      ]
+    },
+    {
+      "id": 13,
+      "op": "reg_next",
+      "width": 8,
+      "signed": false,
+      "args": [
+        12
+      ],
+      "reg": 5
+    }
+  ],
+  "drivers": [
+    {
+      "var": 6,
+      "op": 8
+    }
+  ],
+  "outputs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "stats": {
+    "n_vars": 7,
+    "n_ops": 14,
+    "n_regs": 1,
+    "n_mems": 0,
+    "max_width": 8,
+    "unsupported": []
+  }
+}

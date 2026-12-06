@@ -1,0 +1,1 @@
+trap_valid,trap_pc,trap_pc_hi,uart_tx_valid,uart_tx_data,debug_gpr_rdata,debug_gpr_rdata_hi,debug_commit,debug_instructions,debug_arch_pc,debug_arch_pc_hi

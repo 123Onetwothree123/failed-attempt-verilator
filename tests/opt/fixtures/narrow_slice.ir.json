@@ -1,0 +1,49 @@
+{
+  "format": "gsim-sv-ir",
+  "version": 1,
+  "design": "narrow_slice",
+  "clock": "clock",
+  "reset": "reset",
+  "reset_active_high": true,
+  "vars": [
+    {"id": 0, "name": "clock", "width": 1, "signed": false, "kind": "input", "top": true, "direction": "input"},
+    {"id": 1, "name": "reset", "width": 1, "signed": false, "kind": "input", "top": true, "direction": "input"},
+    {"id": 2, "name": "a", "width": 8, "signed": false, "kind": "input", "top": true, "direction": "input"},
+    {"id": 3, "name": "y", "width": 2, "signed": false, "kind": "output", "top": true, "direction": "output"},
+    {"id": 4, "name": "z", "width": 4, "signed": false, "kind": "output", "top": true, "direction": "output"},
+    {"id": 5, "name": "w", "width": 4, "signed": false, "kind": "output", "top": true, "direction": "output"},
+    {"id": 6, "name": "v", "width": 4, "signed": false, "kind": "output", "top": true, "direction": "output"},
+    {"id": 7, "name": "u", "width": 4, "signed": false, "kind": "output", "top": true, "direction": "output"}
+  ],
+  "ops": [
+    {"id": 0, "op": "var", "width": 8, "signed": false, "args": [], "var": 2},
+    {"id": 1, "op": "slice", "width": 4, "signed": false, "args": [0], "lsb": 0},
+    {"id": 2, "op": "slice", "width": 2, "signed": false, "args": [1], "lsb": 2, "dst": 3},
+    {"id": 3, "op": "const", "width": 8, "signed": false, "args": [], "value": "10"},
+    {"id": 4, "op": "shl", "width": 16, "signed": false, "args": [0, 3]},
+    {"id": 5, "op": "slice", "width": 4, "signed": false, "args": [4], "lsb": 10, "dst": 4},
+    {"id": 6, "op": "const", "width": 8, "signed": false, "args": [], "value": "4"},
+    {"id": 7, "op": "shr", "width": 8, "signed": false, "args": [0, 6]},
+    {"id": 8, "op": "slice", "width": 4, "signed": false, "args": [7], "lsb": 2, "dst": 5},
+    {"id": 9, "op": "sext", "width": 16, "signed": true, "args": [0]},
+    {"id": 10, "op": "slice", "width": 4, "signed": false, "args": [9], "lsb": 8, "dst": 6},
+    {"id": 11, "op": "zext", "width": 16, "signed": false, "args": [0]},
+    {"id": 12, "op": "slice", "width": 4, "signed": false, "args": [11], "lsb": 8, "dst": 7}
+  ],
+  "drivers": [
+    {"var": 3, "op": 2},
+    {"var": 4, "op": 5},
+    {"var": 5, "op": 8},
+    {"var": 6, "op": 10},
+    {"var": 7, "op": 12}
+  ],
+  "outputs": [0, 1, 2, 3, 4, 5, 6, 7],
+  "stats": {
+    "n_vars": 8,
+    "n_ops": 13,
+    "n_regs": 0,
+    "n_mems": 0,
+    "max_width": 16,
+    "unsupported": []
+  }
+}

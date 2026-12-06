@@ -1,0 +1,220 @@
+{
+  "format": "gsim-sv-ir",
+  "version": 1,
+  "design": "mem_rw",
+  "clock": "clock",
+  "reset": "reset",
+  "reset_active_high": true,
+  "vars": [
+    {
+      "id": 0,
+      "name": "clock",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 1,
+      "name": "reset",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 2,
+      "name": "we",
+      "width": 1,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 3,
+      "name": "addr",
+      "width": 4,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 4,
+      "name": "wdata",
+      "width": 8,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 5,
+      "name": "raddr",
+      "width": 4,
+      "signed": false,
+      "kind": "input",
+      "top": true,
+      "direction": "input"
+    },
+    {
+      "id": 6,
+      "name": "rdata",
+      "width": 8,
+      "signed": false,
+      "kind": "output",
+      "top": true,
+      "direction": "output"
+    },
+    {
+      "id": 7,
+      "name": "q",
+      "width": 8,
+      "signed": false,
+      "kind": "reg",
+      "top": true,
+      "direction": "output",
+      "init": "0"
+    },
+    {
+      "id": 8,
+      "name": "mem",
+      "width": 8,
+      "signed": false,
+      "kind": "mem",
+      "top": false,
+      "array": {
+        "depth": 16
+      }
+    }
+  ],
+  "ops": [
+    {
+      "id": 0,
+      "op": "var",
+      "width": 1,
+      "signed": false,
+      "args": [],
+      "var": 2
+    },
+    {
+      "id": 1,
+      "op": "var",
+      "width": 4,
+      "signed": false,
+      "args": [],
+      "var": 3
+    },
+    {
+      "id": 2,
+      "op": "var",
+      "width": 8,
+      "signed": false,
+      "args": [],
+      "var": 4
+    },
+    {
+      "id": 3,
+      "op": "var",
+      "width": 4,
+      "signed": false,
+      "args": [],
+      "var": 5
+    },
+    {
+      "id": 4,
+      "op": "var",
+      "width": 1,
+      "signed": false,
+      "args": [],
+      "var": 1
+    },
+    {
+      "id": 5,
+      "op": "var",
+      "width": 8,
+      "signed": false,
+      "args": [],
+      "var": 7
+    },
+    {
+      "id": 6,
+      "op": "mem_read",
+      "width": 8,
+      "signed": false,
+      "args": [
+        3
+      ],
+      "mem": 8,
+      "dst": 6
+    },
+    {
+      "id": 7,
+      "op": "mem_write",
+      "width": 8,
+      "signed": false,
+      "args": [
+        1,
+        2,
+        0
+      ],
+      "mem": 8
+    },
+    {
+      "id": 8,
+      "op": "const",
+      "width": 8,
+      "signed": false,
+      "args": [],
+      "value": "0"
+    },
+    {
+      "id": 9,
+      "op": "mux",
+      "width": 8,
+      "signed": false,
+      "args": [
+        4,
+        8,
+        6
+      ]
+    },
+    {
+      "id": 10,
+      "op": "reg_next",
+      "width": 8,
+      "signed": false,
+      "args": [
+        9
+      ],
+      "reg": 7
+    }
+  ],
+  "drivers": [
+    {
+      "var": 6,
+      "op": 6
+    }
+  ],
+  "outputs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "stats": {
+    "n_vars": 9,
+    "n_ops": 11,
+    "n_regs": 1,
+    "n_mems": 1,
+    "max_width": 8,
+    "unsupported": []
+  }
+}
