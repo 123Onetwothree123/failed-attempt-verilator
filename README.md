@@ -69,7 +69,17 @@ P21-REPORT.md            Rocket 三方对比 + EIR 负结果
 RELEASE.md               NPC 发布配置与数字
 gen/ ir/ release/ tests/ EIR 提取、建模、codegen、发布脚本
 out/                     当前 NPC 模型（EIR + g128 groups），历史产物已裁剪
+reports/                 49 个分支的报告/状态/程序文档汇总
 ```
+
+## 全量分支归档
+
+完整历史与 49 个实验分支在另一个仓库：
+
+https://github.com/123Onetwothree123/failed-attempt-verilator-archive
+
+当前仓库保留干净的单提交归档；所有分支的报告汇总在 `reports/by-branch/`，
+索引见 `reports/INDEX.md`。
 
 ## 复现
 
